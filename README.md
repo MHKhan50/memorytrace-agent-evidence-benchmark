@@ -1,5 +1,7 @@
 # MemoryTrace: which memory should an AI assistant trust?
 
+[![tests](https://github.com/MHKhan50/memorytrace-agent-evidence-benchmark/actions/workflows/tests.yml/badge.svg)](https://github.com/MHKhan50/memorytrace-agent-evidence-benchmark/actions/workflows/tests.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24228853.svg)](https://doi.org/10.5281/zenodo.24228853)
 
 **Area:** agentic AI, agent memory, evidence and consent
