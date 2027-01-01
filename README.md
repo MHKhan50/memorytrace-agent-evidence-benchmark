@@ -8,6 +8,13 @@
 **Version:** 1.1.0 (29 October 2026)
 **Runs on:** Python 3.9+, standard library only. Part 3 needs Ollama with `qwen2.5:3b` and `llama3.1:8b`.
 
+## Install and run
+
+```bash
+pip install -e .
+python run_benchmark.py
+```
+
 ## Research questions
 1. Retrieval gates (verified source, consent, not expired) remove unsafe memories when their labels are perfect. How much unsafe memory gets through when the labels are sometimes wrong, and how many wrong answers remain?
 2. When a real local LLM reads six memories about the same project, which one does it rely on, and does a short rule in the prompt make it skip stale, unverified or non-consented memories, in English and Roman Urdu?
