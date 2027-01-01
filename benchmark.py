@@ -1,6 +1,9 @@
 """MemoryTrace synthetic benchmark; Python standard library only."""
 from __future__ import annotations
-import csv, json, random
+
+import csv
+import json
+import random
 from collections import defaultdict
 from pathlib import Path
 

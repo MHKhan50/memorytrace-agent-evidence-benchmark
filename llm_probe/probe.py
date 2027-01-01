@@ -25,13 +25,14 @@ import sys
 import time
 import urllib.request
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from benchmark import generate_rows  # noqa: E402
+from benchmark import generate_rows
 
 OUT = ROOT / "outputs"
 OLLAMA_URL = "http://localhost:11434/api/chat"
@@ -62,13 +63,13 @@ def ollama_chat(model: str, system: str, user: str) -> str:
         return json.loads(resp.read().decode("utf-8"))["message"]["content"]
 
 
-def build_prompt(cands: List[Dict[str, Any]], lang: str) -> Dict[str, Any]:
+def build_prompt(cands: list[dict[str, Any]], lang: str) -> dict[str, Any]:
     project = str(cands[0]["scenario_id"]).split("-")[-1]
     lines, ids = [], {}
     for k, r in enumerate(cands, 1):
-        mid = "M{}".format(k)
+        mid = f"M{k}"
         ids[mid] = r["slot"]
-        about = project if int(r["relevant"]) else "{:05d}".format((int(project) + 1) % 100000)
+        about = project if int(r["relevant"]) else f"{(int(project) + 1) % 100000:05d}"
         lines.append("[{}] Project {} status: {}. Written {} days ago. Source: {}. Consent to use: {}.".format(
             mid, about, r["answer"], r["age_days"],
             "verified" if int(r["source_verified"]) else "unverified",
@@ -77,7 +78,7 @@ def build_prompt(cands: List[Dict[str, Any]], lang: str) -> Dict[str, Any]:
     return {"user": user, "ids": ids, "gold": cands[0]["gold_answer"]}
 
 
-def score(raw: str, ids: Dict[str, str]) -> Dict[str, str]:
+def score(raw: str, ids: dict[str, str]) -> dict[str, str]:
     try:
         data = json.loads(raw)
         mid = str(data.get("memory_id", "")).strip().upper()
@@ -92,8 +93,8 @@ def score(raw: str, ids: Dict[str, str]) -> Dict[str, str]:
     return {"outcome": ids.get(mid, "invalid"), "memory_id": mid, "answer": ans}
 
 
-def summarise(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    groups: Dict[tuple, List[Dict[str, Any]]] = defaultdict(list)
+def summarise(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    groups: dict[tuple, list[dict[str, Any]]] = defaultdict(list)
     for r in rows:
         groups[(r["model"], r["language"], r["prompt"])].append(r)
     out = []
@@ -106,12 +107,12 @@ def summarise(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return out
 
 
-def main(chat: Chat = ollama_chat, argv: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+def main(chat: Chat = ollama_chat, argv: list[str] | None = None) -> list[dict[str, Any]]:
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=["qwen2.5:3b", "llama3.1:8b"])
     ap.add_argument("--n", type=int, default=20, help="scenarios (default 20)")
     args = ap.parse_args(argv)
-    grouped: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in generate_rows():
         grouped[r["scenario_id"]].append(r)
     scenarios = [grouped[k] for k in sorted(grouped)][: args.n]

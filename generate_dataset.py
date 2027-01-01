@@ -1,6 +1,8 @@
 """Regenerate the synthetic candidate-level dataset without evaluating policies."""
 import argparse
+
 from benchmark import generate_rows, write_csv
+
 p = argparse.ArgumentParser()
 p.add_argument("--n", type=int, default=600)
 p.add_argument("--seed", type=int, default=20261028)

@@ -1,7 +1,16 @@
 import tempfile
 import unittest
 from pathlib import Path
-from benchmark import generate_rows, evaluate, summarize, select_candidate, POLICIES, run
+
+from benchmark import (
+    POLICIES,
+    evaluate,
+    generate_rows,
+    run,
+    select_candidate,
+    summarize,
+)
+
 
 class MemoryTraceTests(unittest.TestCase):
     def test_generator_is_deterministic(self):

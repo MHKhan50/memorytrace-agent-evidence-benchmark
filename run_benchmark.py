@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 import argparse
+
 from benchmark import generate_rows, run, write_csv
 from noise import sweep
 from plot_results import create_chart, create_noise_chart
+
 p = argparse.ArgumentParser(description="Run the MemoryTrace synthetic benchmark")
 p.add_argument("--n", type=int, default=600, help="number of scenarios (default: 600)")
 p.add_argument("--seed", type=int, default=20261028)

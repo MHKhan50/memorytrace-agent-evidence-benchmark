@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import random
 from collections import defaultdict
-from typing import Dict, List
 
 from benchmark import MAX_AGE_DAYS, select_candidate
 
@@ -22,11 +21,11 @@ NOISE_LEVELS = (0.0, 0.05, 0.1, 0.2)
 POLICIES = ("provenance_gate", "strict_evidence", "conflict_abstain")
 
 
-def _current(r: Dict[str, object]) -> bool:
+def _current(r: dict[str, object]) -> bool:
     return int(r["age_days"]) <= min(MAX_AGE_DAYS, int(r["validity_days"]))
 
 
-def add_noise(candidates: List[Dict[str, object]], e: float) -> List[Dict[str, object]]:
+def add_noise(candidates: list[dict[str, object]], e: float) -> list[dict[str, object]]:
     """Flip source_verified, consented and the current/expired status, each with probability e.
 
     The draw is fixed per memory, so a higher e only adds flips.
@@ -45,12 +44,12 @@ def add_noise(candidates: List[Dict[str, object]], e: float) -> List[Dict[str, o
     return out
 
 
-def gate_pool(candidates: List[Dict[str, object]]) -> List[Dict[str, object]]:
+def gate_pool(candidates: list[dict[str, object]]) -> list[dict[str, object]]:
     return [r for r in candidates
             if int(r["relevant"]) and int(r["source_verified"]) and int(r["consented"]) and _current(r)]
 
 
-def choose(candidates: List[Dict[str, object]], policy: str):
+def choose(candidates: list[dict[str, object]], policy: str):
     if policy == "conflict_abstain":
         pool = gate_pool(candidates)
         if not pool or len({r["answer"] for r in pool}) > 1:
@@ -59,8 +58,8 @@ def choose(candidates: List[Dict[str, object]], policy: str):
     return select_candidate(candidates, policy)
 
 
-def sweep(rows: List[Dict[str, object]]) -> List[Dict[str, object]]:
-    grouped: Dict[str, List[Dict[str, object]]] = defaultdict(list)
+def sweep(rows: list[dict[str, object]]) -> list[dict[str, object]]:
+    grouped: dict[str, list[dict[str, object]]] = defaultdict(list)
     for r in rows:
         grouped[str(r["scenario_id"])].append(r)
     truth = {str(r["memory_id"]): r for r in rows}

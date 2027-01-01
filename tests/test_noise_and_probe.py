@@ -8,9 +8,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "llm_probe"))
 
-from benchmark import generate_rows  # noqa: E402
-from noise import add_noise, choose, sweep  # noqa: E402
-import probe  # noqa: E402
+import probe
+
+from benchmark import generate_rows
+from noise import add_noise, choose, sweep
 
 
 def mem(mid, answer, verified=1, consented=1, age=1, relevant=1, gold="active"):
